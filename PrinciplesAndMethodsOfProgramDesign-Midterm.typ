@@ -83,8 +83,10 @@
   | `vector<T> v;` | 空向量 |
   | `vector<T> v(n);` | 大小为 `n`，值默认初始化 |
   | `vector<T> v(n, val);` | 大小为 `n`，全为 `val` |
-  | `vector<T> v = {1, 2, 3};` | 初始化列表（C++11） |
-  | `v.push_back(val)` | 末尾插入 |
+  | `vector<T> v = {1, 2, 3};` | 初始化列表构造 |
+  | `v.push_back(val)` | 末尾插入（拷贝/移动构造） |
+  | `v.emplace_back(args...)` | 末尾原地构造，避免额外拷贝 |
+  | `v.emplace(it, args...)` | 在迭代器 `it` 前原地构造 |
   | `v.pop_back()` | 删除最后一个（不返回值） |
   | `v.size()` | 当前元素个数 |
   | `v.empty()` | 是否为空 |
@@ -105,10 +107,12 @@
   | *语法* | *说明* |
   | :----- | :----- |
   | `unordered_map<K,V> m;` | 空哈希表 |
+  | `unordered_map<K,V> m = {{k1,v1}, {k2,v2}};` | 初始化列表构造 |
   | `m[key] = val;` | 插入或修改；key 不存在时插入默认值 |
   | `m.count(key)` | 检查 key 是否存在（返回 0 或 1） |
   | `m.find(key)` | 返回迭代器；不存在返回 `m.end()` |
   | `m.insert({key, val})` | 插入键值对（已存在则不覆盖） |
+  | `m.emplace(key, val)` | 原地构造键值对插入（已存在则不覆盖） |
   | `m.erase(key)` | 删除指定 key |
   | `m.erase(it)` | 删除迭代器处元素 |
   | `m.size()` | 元素个数 |
@@ -125,7 +129,9 @@
   | *语法* | *说明* |
   | :----- | :----- |
   | `unordered_set<T> s;` | 空哈希集合 |
+  | `unordered_set<T> s = {v1, v2, v3};` | 初始化列表构造 |
   | `s.insert(val)` | 插入元素（重复则忽略） |
+  | `s.emplace(args...)` | 原地构造并插入（重复则忽略） |
   | `s.count(val)` | 检查是否存在（返回 0 或 1） |
   | `s.find(val)` | 返回迭代器；不存在返回 `s.end()` |
   | `s.erase(val)` | 删除元素 |
@@ -143,7 +149,8 @@
   | *语法* | *说明* |
   | :----- | :----- |
   | `stack<T> st;` | 空栈（默认底层 `deque`） |
-  | `st.push(val)` | 压栈（顶部插入） |
+  | `st.push(val)` | 压栈（顶部插入，拷贝/移动构造） |
+  | `st.emplace(args...)` | 顶部原地构造压栈 |
   | `st.top()` | 查看栈顶（不删除） |
   | `st.pop()` | 删除栈顶（返回 `void`） |
   | `st.size()` | 元素个数 |
@@ -159,7 +166,8 @@
   | *语法* | *说明* |
   | :----- | :----- |
   | `queue<T> q;` | 空队列（默认底层 `deque`） |
-  | `q.push(val)` | 入队（队尾插入） |
+  | `q.push(val)` | 入队（队尾插入，拷贝/移动构造） |
+  | `q.emplace(args...)` | 队尾原地构造入队 |
   | `q.front()` | 查看队头（不删除） |
   | `q.back()` | 查看队尾（不删除） |
   | `q.pop()` | 删除队头（返回 `void`） |
