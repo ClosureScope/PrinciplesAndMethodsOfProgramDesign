@@ -13,6 +13,7 @@
   ),
   figure-index: (enabled: true),
 )
+#set math.equation(numbering: none)
 
 = 字符串 `std::string`
 
